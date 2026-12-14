@@ -1,12 +1,12 @@
 ---
 name: ask-codex
-description: Claude Code（CLI とデスクトップアプリ）から、Codex CLI の GPT-6.2 Astra または GPT-6.2 Sol に 1 つのタスクを依頼し、最終メッセージを受け取る。別モデルの見解、レビュー、原因究明、実装の委任に使う。指定したファイルや差分の欠陥と反例を探す敵対的レビューも頼める。長い依頼は切り離して起動し、後で受け取る。
+description: Claude Code（CLI とデスクトップアプリ）から、Codex CLI の GPT-6.3 Astra または GPT-6.2 Sol に 1 つのタスクを依頼し、最終メッセージを受け取る。別モデルの見解、レビュー、原因究明、実装の委任に使う。指定したファイルや差分の欠陥と反例を探す敵対的レビューも頼める。長い依頼は切り離して起動し、後で受け取る。
 ---
 
 # Codex への依頼
 
 Codex CLI（`codex exec`）に 1 つのタスクを渡し、最終メッセージだけを受け取る。
-モデルは GPT-6.2 Astra（既定）と GPT-6.2 Sol、effort は medium、high、xhigh から選ぶ。
+モデルは GPT-6.3 Astra（既定）と GPT-6.2 Sol、effort は medium、high、xhigh から選ぶ。
 対象の欠陥や反例を探す敵対的レビューは `review` で頼む（下の「敵対的レビュー」）。
 Claude Code の CLI からもデスクトップアプリの Code タブからも、手順は同じ。
 
