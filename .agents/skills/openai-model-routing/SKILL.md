@@ -1,11 +1,11 @@
 ---
 name: openai-model-routing
-description: Codex CLI に渡す OpenAI のモデルを GPT-6.2 Astra、GPT-6.2 Sol、GPT-6 Luna から選ぶときと、reasoning effort の段を決めるときに使う。各モデルを選ぶ条件と単価、ChatGPT ログインの共有 allowance と API 従量の違い、ask-codex と multi-agent-dispatch での指定方法、モデルを変えたときのキャッシュの扱いを提供する。Codex へ委譲する前、複数モデルで比較する前、effort の段を決めるときに参照する。
+description: Codex CLI に渡す OpenAI のモデルを GPT-6.3 Astra、GPT-6.2 Sol、GPT-6 Luna から選ぶときと、reasoning effort の段を決めるときに使う。各モデルを選ぶ条件と単価、ChatGPT ログインの共有 allowance と API 従量の違い、ask-codex と multi-agent-dispatch での指定方法、モデルを変えたときのキャッシュの扱いを提供する。Codex へ委譲する前、複数モデルで比較する前、effort の段を決めるときに参照する。
 ---
 
 # OpenAI モデルの選び分け
 
-このスキルでの既定は GPT-6.2 Astra の `medium`。委譲スクリプトの既定は `high` なので、選んだ effort を明示する（「effort の決め方」）。
+このスキルでの既定は GPT-6.3 Astra の `medium`。委譲スクリプトの既定は `high` なので、選んだ effort を明示する（「effort の決め方」）。
 このスキルは、既定から外す理由があるかの判定と、外すときの指定方法を持つ。
 Claude 側のモデル選択は `claude-model-routing`。判定の軸は同じで、候補と経路と課金の形が違う。
 
@@ -28,6 +28,8 @@ Claude Code のセッションは GPT にならない。GPT を使うのは Code
 
 作者が Codex を直接使っている場面でこちらにできるのは提案だけ。切り替えは作者が Codex 側の `/model` か `config.toml` で行う。
 
+ChatGPT ログインで GPT-6.3 Astra を使うには Codex CLI 0.177.1 以降が必要。各スクリプトの `check` で、実際に選ばれる CLI のパスとバージョンを確かめる。別の実行ファイルを選ぶ場合は `ASK_CODEX_EXE` または `DISPATCH_CODEX` にそのパスを指定する。 [OpenAI の利用条件](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex)
+
 ## 制約 2：課金の形が 2 つある
 
 | 認証 | 課金 | この環境 |
@@ -45,7 +47,7 @@ allowance の消費はタスク、モデル、effort で変わる。Plus と Sta
 OpenAI のプロンプトキャッシュもモデルごとに別で、切り替えると引き継げない。GPT-6 以降の API では、最後の書き込み・再利用から最低 30 分保持され、それより長く保持される場合もある。30 分を超えた再利用は保証しない。
 Codex は `exec resume` で同じセッションを続けられる（`ask-codex` の `--resume`、`dispatch` のレビュー段階）。文脈の継続とキャッシュへの命中は別で、再開だけでキャッシュの再利用を保証しない。
 
-API 従量では、リクエスト全体の入力が 272K トークンを超えると、そのリクエスト全体に入力とキャッシュ 2 倍、出力 1.5 倍の単価が適用される。割増を避けるときは、材料に加えて指示、ツール定義、再開時の履歴、実行中に増えるツール結果を含む入力総量を見積もり、余裕を持って 272K 未満に収める。材料だけを分割しても、同じセッションに履歴が積み上がれば境界を超え得る。ChatGPT ログインの allowance にも同じ倍率が適用されるかは未確認なので、この API 料金を根拠に一律の分割を要求しない。
+GPT-6.3 Astra と GPT-6.2 Sol の API 従量では、リクエスト全体の入力が 272K トークンを超えると、そのリクエスト全体に入力とキャッシュ 2 倍、出力 1.5 倍の単価が適用される。割増を避けるときは、材料に加えて指示、ツール定義、再開時の履歴、実行中に増えるツール結果を含む入力総量を見積もり、余裕を持って 272K 未満に収める。材料だけを分割しても、同じセッションに履歴が積み上がれば境界を超え得る。ChatGPT ログインの allowance にも同じ倍率が適用されるかは未確認なので、この API 料金を根拠に一律の分割を要求しない。
 
 ## 判定と割り当て
 
@@ -62,15 +64,15 @@ API 従量では、リクエスト全体の入力が 272K トークンを超え�
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | GPT-6 Luna | `gpt-6-luna` | `gpt-6-luna` | 無し | 0.1・0.5 | 判断が薄く量だけが多い。受入条件が確定し、成果を機械的に検査できる |
 | 2 | GPT-6.2 Sol | `gpt-6.2-sol` | `sol` | C | 2・10 | 手順が決まっていて既存のパターンを踏襲する。受入条件が確定し、成果を機械的に検査できる |
-| 3 | GPT-6.2 Astra | `gpt-6.2-astra` | `astra`（既定） | D | 8・40 | 既定。上のどれにも当てはまらない |
+| 3 | GPT-6.3 Astra | `gpt-6.3-astra` | `astra`（既定） | D | 8・40 | 既定。上のどれにも当てはまらない |
 
-API では GPT-6.2 Astra と GPT-6.2 Sol の文脈窓は 1,050,000、最大入力は 922,000、最大出力は 128,000。両モデルの API の effort は `low` から `max` まで。
+API では GPT-6.3 Astra と GPT-6.2 Sol の文脈窓は 1,050,000、最大入力は 922,000、最大出力は 128,000。両モデルの API で固定の effort を指定するときは `low` から `max` までを使う。
 
 ## effort の決め方
 
 effort はモデルより先に動かす。モデルの世代を切り替えたときは、使い慣れたタスクで結果を確かめてから effort を調整する。
 
-| 段 | OpenAI の用途 | GPT-6.2 Astra / Sol |
+| 段 | OpenAI の用途 | GPT-6.3 Astra / GPT-6.2 Sol |
 | --- | --- | --- |
 | `none` | 推論が要らない遅延重視。分類、短い取得 | 不可 |
 | `low` | 道具呼びと多段の判断を速く安く | 可 |
@@ -97,7 +99,7 @@ Codex CLI では `-c model_reasoning_effort="<段>"`。`ask-codex` と `dispatch
 python .agents/skills/ask-codex/scripts/ask_codex.py ask --task-file <path> --model astra --effort medium
 ```
 
-`--model` は `astra`（GPT-6.2 Astra）、`sol`（GPT-6.2 Sol）、またはモデル ID そのもの（`gpt-6.2-astra`、`gpt-6.2-sol`、`gpt-6-luna`）。
+`--model` は `astra`（GPT-6.3 Astra）、`sol`（GPT-6.2 Sol）、またはモデル ID そのもの（`gpt-6.3-astra`、`gpt-6.2-sol`、`gpt-6-luna`）。
 委譲の条件と prompt に書くものは `claude-model-routing` の経路 1 と同じ。Codex 向けに次を足す。
 
 - 必要なテストと検証範囲
@@ -108,7 +110,7 @@ python .agents/skills/ask-codex/scripts/ask_codex.py ask --task-file <path> --mo
 
 ## 経路 2：multi-agent-dispatch
 
-新規 run では C が GPT-6.2 Sol、D が GPT-6.2 Astra。`--agents` で絞る。Luna など別のモデルを使う場合や、既存の run でモデルを切り替える場合は、実行前に対象エージェントの `model` と `label` を `run.json` でそろえる。`label` はログ、状態表示、総括用プロンプトに使われる。
+新規 run では C が GPT-6.2 Sol、D が GPT-6.3 Astra。Astra だけを選ぶには `init --agents D` を使う。Luna など別のモデルを使う場合や、既存の run でモデルを切り替える場合は、実行前に対象エージェントの `model` と `label` を `run.json` でそろえる。`label` はログ、状態表示、総括用プロンプトに使われる。
 `init --effort` は全員の実行・レビューに同じ段がかかる（総括は別設定）。GPT だけ変えるなら `run.json` の対象エージェントの `effort` を `{"run":"medium","review":"medium"}` のように段階ごとに書く。作者が指定した段や、このスキルで理由を持って選んだ段があれば、その値を使う。
 
 ## 提案の書き方
@@ -117,7 +119,7 @@ python .agents/skills/ask-codex/scripts/ask_codex.py ask --task-file <path> --mo
 
 ## してはいけないこと
 
-- GPT-6.2 Astra / Sol に `none` を指定する
+- GPT-6.3 Astra または GPT-6.2 Sol に `none` を指定する
 - Anthropic の effort 計測値を GPT に当てはめて書く
 - API 単価を ChatGPT ログインの費用として作者に伝える
 - API 従量の割増を避ける際に、材料だけを数えて入力総量が 272K 未満だと判断する
