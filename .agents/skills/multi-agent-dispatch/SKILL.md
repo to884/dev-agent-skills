@@ -1,6 +1,6 @@
 ---
 name: multi-agent-dispatch
-description: 1 つのタスクを Claude Code（Opus 5.5、Fable 5.2）と Codex（GPT-6.2 Sol、GPT-6.3 Astra）のエージェントへ CLI 経由で同時に依頼し、成果を集める。任意で敵対的な相互レビューと総括まで続ける。設計判断、原因究明、レビュー、実装案の比較など、複数モデルの独立した見解や実装が欲しいときに使う。成果物は docs/agent-runs/ に残す。
+description: 1 つのタスクを Claude Code（Opus 5.6、Fable 5.2）と Codex（GPT-6.2 Sol、GPT-6.3 Astra）のエージェントへ CLI 経由で同時に依頼し、成果を集める。任意で敵対的な相互レビューと総括まで続ける。設計判断、原因究明、レビュー、実装案の比較など、複数モデルの独立した見解や実装が欲しいときに使う。成果物は docs/agent-runs/ に残す。
 ---
 
 # 複数エージェントへのタスク依頼
@@ -13,11 +13,12 @@ description: 1 つのタスクを Claude Code（Opus 5.5、Fable 5.2）と Codex
 
 | 記号 | CLI | モデル |
 | --- | --- | --- |
-| A | Claude Code | `claude-opus-5-5`（Claude Opus 5.5） |
+| A | Claude Code | `claude-opus-5-6`（Claude Opus 5.6） |
 | B | Claude Code | `claude-fable-5-2`（Claude Fable 5.2） |
 | C | Codex | `gpt-6.2-sol`（GPT-6.2 Sol） |
 | D | Codex | `gpt-6.3-astra`（GPT-6.3 Astra） |
 
+A を使うには Claude Code 2.1.354 以上が必要。
 effort は `--effort medium|high|xhigh`（既定 high）で選び、実行とレビューに使う。総括は Claude Fable 5.2 の medium で書く。
 使うエージェントは `--agents A,C` のように絞れる。モデルと effort は `run.json` を編集しても変えられる。
 
