@@ -5,7 +5,7 @@ Codex から Claude Code CLI に 1 件のタスクを渡し、最終メッセー
 
 ## 実行例
 
-Python とログイン済みの Claude Code CLI が必要です。
+Python とログイン済みの Claude Code CLI が必要です。Opus 5.6 を使うには Claude Code 2.1.354 以上が必要です。
 リポジトリのルートで `check` を実行すると、CLI のバージョン、ログイン状態、API ホストへの接続を確認できます。
 
 ```powershell
@@ -18,8 +18,8 @@ python .agents/skills/ask-claude/scripts/ask_claude.py ask --task "このリポ�
 
 ## モデルと編集範囲
 
-既定は Claude Opus 5.5 です。`--model fable` で Claude Fable 5.2 を指定できます。
-Fable 5.2 が利用制限に達すると Opus 5.5 で再試行します。この切り替えは `--no-fallback` で無効にできます。
+既定は Claude Opus 5.6 です。`--model fable` で Claude Fable 5.2 を指定できます。
+Fable 5.2 が利用制限に達すると Opus 5.6 で再試行します。この切り替えは `--no-fallback` で無効にできます。
 既定の `analysis` と `review` は、プロンプトで読み取りのみを依頼します。
 作業ツリーの編集を依頼する場合は `ask --mode edit` を使います。
 

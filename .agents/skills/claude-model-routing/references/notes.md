@@ -6,10 +6,15 @@
 
 | 項目 | 典拠 | 確認日 |
 | --- | --- | --- |
-| 各モデルの単価と特性 | `claude-api` スキルのモデル表（同スキル内のキャッシュ日は 2026-11-03） | 2026-11-11 |
-| キャッシュ読み出しが Fable 5.2 $0.20、Opus 5.5 $0.20 | 同梱の `claude-api` スキル | 2026-11-11 |
+| 各モデルの ID、単価、文脈窓、特性 | [Claude Platform のモデル一覧](https://platform.claude.com/docs/en/models/overview) | 2026-12-22 |
+| キャッシュの単価（読み出しは Fable 5.2 と Opus 5.6 ともに $0.20/1M） | [Claude Platform の料金表](https://platform.claude.com/docs/en/about-claude/pricing) | 2026-12-22 |
 | effort の段ごとの計測値と、使える段がモデルで違うこと | `claude-api` スキルの `shared/cost-optimization.md`（Anthropic の計測） | 2026-09-29 |
-| モデルメニューの Opus、Sonnet、Haiku の表示 | `/model` のメニュー | 2026-10-31 |
+| 使える effort の段、モデルごとの既定値、5.6 での変更 | [Claude Platform の effort](https://platform.claude.com/docs/en/build-with-claude/effort)、[Claude Code のモデル設定](https://code.claude.com/docs/en/model-config#effort-and-thinking) | 2026-12-22 |
+| API でキャッシュを保ったまま effort を変える機能 | [Claude Platform の Per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) | 2026-12-22 |
+| Opus 5.6、Sonnet 5.6 の必要バージョンとエイリアス | [Claude Code のモデル設定](https://code.claude.com/docs/en/model-config#model-aliases)。2.1.354 以上が必要 | 2026-12-22 |
+| Opus 5.6、Sonnet 5.6 の CLI での呼び出し | Claude Code 2.1.354 で `--model claude-opus-5-6` と `--model claude-sonnet-5-6` を指定して個別に実行。両方とも応答 `OK`、終了コード 0。`modelUsage` でそれぞれ指定したモデル ID を確認 | 2026-12-22 |
+| モデルメニューの Opus 5.6、Sonnet 5.6 の表示 | Claude Code 2.1.333 の `additionalModelOptionsCache` では両方とも無効で、更新が必要と表示。2.1.354 以上に更新した後の `/model` は未確認 | 2026-12-22 |
+| モデルメニューの Haiku の表示 | `/model` のメニュー | 2026-10-31 |
 | モデルメニューの Fable の表示と値 | 未確認。2026-11-11 時点の `~/.claude.json` の `additionalModelOptionsCache` は、表示「Fable」、値 `claude-fable-5-1[1m]`、説明「Fable 5.1」のまま。メニューを開いて読み直す | — |
 | `model: "fable"` が Fable 5.2 に届く | 実測。子が自分のモデル ID を `claude-fable-5-2` と回答 | 2026-11-11 |
 | `model` の `"opus"`、`"sonnet"`、`"haiku"` の解決先 | 未実測（B-484） | — |
