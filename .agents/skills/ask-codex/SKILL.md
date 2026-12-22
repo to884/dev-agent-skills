@@ -85,6 +85,7 @@ python .agents/skills/ask-codex/scripts/ask_codex.py review --diff main..HEAD --
 - 費用は呼び出しごとにかかる。同じ依頼を作者の指示なしに繰り返さない。`review` も `ask` と同じに費用がかかる。
 - `--timeout` の既定は 1800 秒。超えると失敗として記録する。
 - `codex` が PATH に無ければ `%LOCALAPPDATA%\OpenAI\Codex\bin\*\codex.exe` の最新を使う。環境変数 `ASK_CODEX_EXE` で実行ファイルを指定できる。
+- Windows では `features.prefer_mxc=true` を各 Codex 呼び出しに渡す。MXC に対応する環境ではセットアップ用プロセスの起動を省き、MXC が使えない環境では Codex の既存のサンドボックス設定に従う。
 - Codex はリポジトリの `AGENTS.md` を自動で読むが、このスキルのプロンプト（`templates/task.md` と `templates/adversarial.md`）はそれに依存しない。
 - `templates/adversarial.md` は ask-claude と同じ文面に保つ。片方を直したら、もう片方も直す。
 - 取り込み規則、テンプレート、`review` のテスト: `python -m unittest discover -s .agents/skills/ask-codex/scripts -p "test_*.py"`

@@ -100,6 +100,24 @@ def _item(itype, **kw):
     return _line(type="item.completed", item=dict(type=itype, **kw))
 
 
+class CodexCommandTests(unittest.TestCase):
+    def test_mxc_preference_is_windows_only_for_new_and_resumed_calls(self):
+        cwd = Path(".")
+        for platform in ("nt", "posix"):
+            for resume in (None, "S1"):
+                with self.subTest(platform=platform, resume=resume):
+                    with patch.object(dispatch.os, "name", platform), \
+                         patch.object(dispatch, "find_codex", return_value="codex"), \
+                         patch.object(dispatch, "_run", return_value=(0, "", "")) as execute:
+                        dispatch.call_codex("m", "medium", "p", cwd, 60, "read-only", resume)
+                    command = execute.call_args.args[0]
+                    if platform == "nt":
+                        self.assertIn("features.prefer_mxc=true", command)
+                        self.assertEqual(command[command.index("features.prefer_mxc=true") - 1], "-c")
+                    else:
+                        self.assertNotIn("features.prefer_mxc=true", command)
+
+
 class CodexStreamTests(unittest.TestCase):
     def test_splitted_answer_is_joined(self):
         out = "\n".join([

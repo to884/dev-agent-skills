@@ -28,6 +28,7 @@ python .agents/skills/multi-agent-dispatch/scripts/dispatch.py synthesize "<run-
 ## 調査と実装
 
 既定の `analysis` は調査やレビュー向けです。Claude への編集制限はプロンプトによる指示です。
+Windows の Codex エージェントは MXC サンドボックスを優先し、対応していない環境では Codex の既存のサンドボックス設定に従います。
 実装を比較する場合は `init --mode implement` を使います。各エージェントが専用の Git worktree で編集し、差分が `results/` に保存されます。
 実行ディレクトリは `docs/agent-runs/` 以下に作られます。`run.json` でモデル、実行状態、使用量を確認できます。
 

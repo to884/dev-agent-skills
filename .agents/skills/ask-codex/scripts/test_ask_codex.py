@@ -11,6 +11,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 _spec = importlib.util.spec_from_file_location("ask_codex", Path(__file__).with_name("ask_codex.py"))
 ask = importlib.util.module_from_spec(_spec)
@@ -32,6 +33,23 @@ def _codex(stdout):
         return ask.call_codex("codex", "m", "high", "p", Path("."), 60, "read-only")
     finally:
         ask._run = original
+
+
+class CodexCommandTests(unittest.TestCase):
+    def test_mxc_preference_is_windows_only_for_new_and_resumed_calls(self):
+        cwd = Path(".")
+        for platform in ("nt", "posix"):
+            for resume in (None, "S1"):
+                with self.subTest(platform=platform, resume=resume):
+                    with patch.object(ask.os, "name", platform), \
+                         patch.object(ask, "_run", return_value=(0, "", "")) as execute:
+                        ask.call_codex("codex", "m", "medium", "p", cwd, 60, "read-only", resume)
+                    command = execute.call_args.args[0]
+                    if platform == "nt":
+                        self.assertIn("features.prefer_mxc=true", command)
+                        self.assertEqual(command[command.index("features.prefer_mxc=true") - 1], "-c")
+                    else:
+                        self.assertNotIn("features.prefer_mxc=true", command)
 
 
 class StreamTests(unittest.TestCase):

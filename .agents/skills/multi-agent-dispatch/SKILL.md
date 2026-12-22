@@ -103,6 +103,7 @@ python .agents/skills/multi-agent-dispatch/scripts/dispatch.py synthesize <run-d
 - 費用はエージェント数 × 段階数ぶんかかる。作者の指示なしに `all` を繰り返さない。
 - 1 段階は数分から数十分かかる。`--timeout` の既定は 3600 秒。進行は `status <run-dir>` で見る。
 - `codex` が PATH に無ければ `%LOCALAPPDATA%\OpenAI\Codex\bin\*\codex.exe` の最新を使う。環境変数 `DISPATCH_CLAUDE` と `DISPATCH_CODEX` で実行ファイルを指定できる。
+- Windows では `features.prefer_mxc=true` を各 Codex 呼び出しに渡す。MXC に対応する環境ではセットアップ用プロセスの起動を省き、MXC が使えない環境では Codex の既存のサンドボックス設定に従う。
 - Claude Code のセッション内から呼んでもよい。スクリプトが親の `CLAUDE*` 環境変数を外してから子の `claude -p` を起こす。
 - 各 CLI はリポジトリの `CLAUDE.md` や `AGENTS.md` を自動で読むが、このスキルのプロンプトはそれらに依存しない。
 - 成果が文の途中から始まっていたら取り込み不良である。取り込み規則は `scripts/test_dispatch.py` が固定している。
