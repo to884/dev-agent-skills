@@ -265,6 +265,8 @@ def call_codex(exe: str, model: str, effort: str, prompt: str, cwd: Path, timeou
                sandbox: str, resume: str | None = None, sandbox_on_resume: bool = False) -> CallResult:
     r = CallResult()
     common = ["-c", f'model_reasoning_effort="{effort}"', "-c", 'approval_policy="never"', "--json"]
+    if os.name == "nt":
+        common += ["-c", "features.prefer_mxc=true"]
     if resume:
         # exec resume は -s / -C を持たず、元のセッションの設定を引き継ぐ。review は編集用セッションの
         # 続きでも書き込めないように、サンドボックスを設定の上書き（-c）で明示する。

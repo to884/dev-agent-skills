@@ -380,6 +380,8 @@ def call_codex(model: str, effort: str, prompt: str, cwd: Path, timeout: int,
     r = CallResult()
     exe = find_codex()
     common = ["-c", f'model_reasoning_effort="{effort}"', "-c", 'approval_policy="never"', "--json"]
+    if os.name == "nt":
+        common += ["-c", "features.prefer_mxc=true"]
     if resume:
         # exec resume には -s がない。レビューでは実装時のサンドボックスを上書きする。
         cmd = [exe, "exec", "resume", *common, "-c", f'sandbox_mode="{sandbox}"', "-m", model, resume, "-"]
